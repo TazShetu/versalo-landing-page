@@ -46,7 +46,7 @@ assets/
 
 ## How it works
 
-- **Page address.** The canonical link and the `og:url`, `og:image` and `twitter:image` tags in `index.html` use the full address `https://versalo.pages.dev`. They must match the address the page is served from.
+- **Page address.** The canonical link and the `og:url`, `og:image` and `twitter:image` tags in `index.html` use the full address `https://versalo-aqq.pages.dev`. They must match the address the page is served from.
 - **Signup form.** The form checks the name and email in the browser and shows a success message. Versalo is fictional, so the form is a demo: it doesn't send the name or email anywhere, and no email goes out.
 - **Analytics.** Each new signup pushes `{event: "generate_lead", plan: "starter"}` to `window.dataLayer`, once per email address. The page doesn't load a tag manager.
 - **Security.** `index.html` sets a Content Security Policy that only allows the page's own files. On Cloudflare Pages and Netlify, `_headers` also stops other sites from showing the page inside a frame. To add an outside script such as a tag manager, allow its address in the policy first.
