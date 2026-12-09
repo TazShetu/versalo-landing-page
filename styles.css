@@ -1,0 +1,1082 @@
+/* ==========================================================================
+   Versalo Landing Page Stylesheet
+   100% locally loaded (zero external CDNs).
+   Designed mobile-first with strict 390px zero-overflow discipline.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Self-Hosted Fonts (Local .woff2 files in ./assets/fonts/)
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./assets/fonts/bricolage-grotesque-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("./assets/fonts/figtree-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("./assets/fonts/figtree-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   2. Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette: Clean Merchant Editorial (Mineral Alabaster + Deep Forest + Amber) */
+  --color-bg: #F8FAF8;
+  --color-bg-band: #EEF3EE;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F3F7F3;
+
+  --color-ink: #11221B;
+  --color-ink-muted: #3D5249;
+  --color-ink-subtle: #4E645A;
+
+  --color-brand: #0E4D37;
+  --color-brand-hover: #0A3A29;
+  --color-brand-soft: #E5F1EC;
+  --color-accent-amber: #B45309;
+
+  --color-border: #D6E1DA;
+  --color-border-strong: #B8C9BF;
+
+  --color-error: #B91C1C;
+  --color-error-bg: #FEF2F2;
+  --color-error-border: #DC2626;
+
+  --color-success-ink: #0E4D37;
+  --color-success-bg: #ECFDF5;
+  --color-success-border: #10B981;
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Consistent Shape Scale */
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
+
+  /* Forest-Tinted Elevation */
+  --shadow-card: 0 12px 32px -12px rgba(14, 77, 55, 0.12), 0 2px 6px rgba(17, 34, 27, 0.04);
+  --shadow-button: 0 2px 8px rgba(14, 77, 55, 0.2);
+
+  /* Layout Rhythm */
+  --container-max: 1120px;
+  --gutter: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Base Reset & Browser Surface Theming
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--color-bg);
+  /*
+    Safety net only: nothing overflows from 320px up (tested with this line removed).
+    "clip" (not "hidden") keeps the sticky header working.
+  */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  accent-color: var(--color-brand);
+}
+
+::selection {
+  background-color: var(--color-brand-soft);
+  color: var(--color-ink);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Guarantee the HTML hidden attribute overrides flex/grid display rules */
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-brand);
+  color: #FFFFFF;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: 4rem;
+  scroll-margin-top: 84px;
+}
+
+/*
+  The hero (#top) and <main> (#main-content) start right under the sticky header.
+  Without this, the logo link and the skip link would scroll the page down by the
+  header height and hide the top of the headline under the header.
+*/
+#top,
+#main-content {
+  scroll-margin-top: 84px;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.2vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.section-heading-sm {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.5vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.section-lead {
+  margin-top: 0.875rem;
+  max-width: 58ch;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. Shared Buttons
+   -------------------------------------------------------------------------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.72rem 1.3rem;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.975rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button-primary {
+  background-color: var(--color-brand);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-button);
+}
+
+.button-primary:hover {
+  background-color: var(--color-brand-hover);
+}
+
+.button-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-border-strong);
+}
+
+.button-secondary:hover {
+  background-color: var(--color-surface-subtle);
+  border-color: var(--color-brand);
+}
+
+.button-sm {
+  min-height: 40px;
+  padding: 0.52rem 0.95rem;
+  font-size: 0.9rem;
+}
+
+.button-full {
+  width: 100%;
+}
+
+/* Only visible without JavaScript: the signup button ships disabled until script.js enables it */
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.button-primary:disabled:hover {
+  background-color: var(--color-brand);
+}
+
+/* --------------------------------------------------------------------------
+   5. Site Header (Single-line on both 390px mobile and desktop)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(248, 250, 248, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+
+.nav-link {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  padding: 0.4rem 0.2rem;
+}
+
+.nav-link:hover {
+  color: var(--color-brand);
+}
+
+/* Hide the Benefits link below 640px so the header fits on one line on phones */
+.nav-link-desktop {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   6. Hero Section + Live Storefront Translation Preview
+   -------------------------------------------------------------------------- */
+.hero {
+  padding-block: 2.5rem 3.5rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 8.8vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+  text-wrap: balance; /* avoids "Friday" alone on the last line at desktop widths */
+}
+
+.hero-subtitle {
+  margin-top: 1.15rem;
+  max-width: 48ch;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+.hero-actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Interactive Shopify Storefront Translation Shell */
+.demo-shell {
+  min-width: 0;
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.demo-topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 0.95rem;
+  background-color: var(--color-surface-subtle);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.demo-dots {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.demo-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border-strong);
+}
+
+.demo-url {
+  min-width: 0;
+  flex: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-ink-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.75rem 0.95rem;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.demo-controls-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-ink-subtle);
+}
+
+.lang-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.lang-tab {
+  min-width: 40px;
+  min-height: 36px;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.lang-tab:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.lang-tab.is-active {
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
+  color: #FFFFFF;
+}
+
+.demo-storefront {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.demo-media {
+  position: relative;
+  background-color: var(--color-bg-band);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.demo-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.demo-badge {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--color-brand);
+  border: 1px solid var(--color-border);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.demo-details {
+  padding: 1.15rem 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.demo-collection {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-accent-amber);
+}
+
+.demo-product-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.demo-product-copy {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.demo-purchase-row {
+  margin-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.demo-price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-cart-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-control);
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.demo-shipping {
+  margin-top: 0.2rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.82rem;
+  color: var(--color-ink-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   7. Supported Languages Band
+   -------------------------------------------------------------------------- */
+.languages-band {
+  padding-block: 2.25rem;
+  background-color: var(--color-bg-band);
+  border-block: 1px solid var(--color-border);
+}
+
+.languages-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.text-toggle {
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-brand);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.text-toggle:hover {
+  color: var(--color-brand-hover);
+}
+
+.language-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.language-list li {
+  padding: 0.36rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.language-list-extra {
+  margin-top: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Benefits Section (Editorial Ledger, Three Benefit Blocks)
+   -------------------------------------------------------------------------- */
+.section-intro {
+  margin-bottom: 2.25rem;
+}
+
+.benefits-ledger {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--color-border-strong);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+.benefit-block {
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.benefit-block:last-child {
+  border-bottom: 0;
+}
+
+.benefit-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-control);
+  background-color: var(--color-brand-soft);
+  color: var(--color-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.benefit-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+}
+
+.benefit-copy {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--color-ink-muted);
+  max-width: 48ch;
+}
+
+/* --------------------------------------------------------------------------
+   9. Pricing Section (Starter, $19/month)
+   -------------------------------------------------------------------------- */
+.pricing-section {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.pricing-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.merchant-facts {
+  margin-top: 1.75rem;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.merchant-fact {
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.merchant-fact dt {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+}
+
+.merchant-fact dd {
+  margin-top: 0.25rem;
+  font-size: 0.94rem;
+  color: var(--color-ink-muted);
+}
+
+.pricing-card {
+  width: 100%;
+  background-color: var(--color-bg);
+  border: 1.5px solid var(--color-brand);
+  border-radius: var(--radius-card);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pricing-card-header {
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.plan-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-brand);
+}
+
+.plan-price {
+  margin-top: 0.55rem;
+  display: flex;
+  align-items: baseline;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.price-amount {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.price-period {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.plan-summary {
+  margin-top: 0.7rem;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+.plan-features {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.plan-features li {
+  position: relative;
+  padding-left: 1.55rem;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+}
+
+.plan-features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42rem;
+  width: 12px;
+  height: 7px;
+  border-left: 2.2px solid var(--color-brand);
+  border-bottom: 2.2px solid var(--color-brand);
+  transform: rotate(-45deg);
+}
+
+/* --------------------------------------------------------------------------
+   10. Signup Section & Accessible Form Validation States
+   -------------------------------------------------------------------------- */
+.signup-section {
+  background-color: var(--color-bg-band);
+  border-top: 1px solid var(--color-border);
+}
+
+.signup-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.signup-card {
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.signup-form {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.field-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.72rem 0.9rem;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.4;
+  caret-color: var(--color-brand);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.field-input::placeholder {
+  color: var(--color-ink-subtle);
+  opacity: 1;
+}
+
+.field-input:hover {
+  border-color: var(--color-brand);
+}
+
+.field-input:focus {
+  /*
+    Transparent instead of "none": Windows High Contrast mode removes box-shadow
+    but draws this outline in a visible system color, so focus is never lost.
+  */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgba(14, 77, 55, 0.16);
+}
+
+.field-input[aria-invalid="true"] {
+  border-color: var(--color-error-border);
+  background-color: var(--color-error-bg);
+}
+
+.field-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+}
+
+.field-error {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-error);
+  overflow-wrap: anywhere;
+}
+
+.form-note {
+  font-size: 0.86rem;
+  color: var(--color-ink-subtle);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.form-noscript {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-error);
+  text-align: center;
+}
+
+.form-success {
+  margin-top: 1.15rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--radius-control);
+  background-color: var(--color-success-bg);
+  border: 1.5px solid var(--color-success-border);
+  color: var(--color-success-ink);
+}
+
+.success-icon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-brand);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-body {
+  min-width: 0;
+}
+
+.success-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--color-ink);
+}
+
+.success-detail {
+  margin-top: 0.25rem;
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+/* --------------------------------------------------------------------------
+   11. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  padding-block: 2.25rem;
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.footer-copy {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--color-ink-subtle);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.footer-nav a {
+  padding-block: 0.25rem; /* keeps each tap target taller than the 24px minimum */
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--color-brand);
+}
+
+/* --------------------------------------------------------------------------
+   12. Responsive Breakpoints (Explicit Tablet & Desktop Upgrades)
+   -------------------------------------------------------------------------- */
+@media (min-width: 640px) {
+  :root {
+    --gutter: 1.75rem;
+  }
+
+  .nav-link-desktop {
+    display: inline-block;
+  }
+
+  .signup-card,
+  .pricing-card {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 5rem;
+  }
+
+  .benefits-ledger {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .benefit-block {
+    padding: 2rem 1.75rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .benefit-block:first-child {
+    padding-left: 0;
+  }
+
+  .benefit-block:last-child {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero {
+    padding-block: 3.75rem 4.5rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 3.25rem;
+  }
+
+  .pricing-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    gap: 3.5rem;
+  }
+
+  .signup-wrapper {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 3.5rem;
+    align-items: center;
+  }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary Page Metadata -->
+  <title>Versalo | Sell in 30 languages by Friday</title>
+  <meta
+    name="description"
+    content="Translate your Shopify store into 30 languages in one click. Localized URLs, automatic catalog sync, and simple Starter pricing at $19/month."
+  >
+
+  <!--
+    TODO before publishing live:
+    Replace "https://versalo.pages.dev" below with your final live domain
+    in the canonical link, og:url, og:image, and twitter:image tags.
+  -->
+  <link rel="canonical" href="https://versalo.pages.dev/">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Versalo">
+  <meta property="og:url" content="https://versalo.pages.dev/">
+  <meta property="og:title" content="Versalo | Sell in 30 languages by Friday">
+  <meta
+    property="og:description"
+    content="Translate your Shopify store into 30 languages in one click. Localized URLs, automatic catalog sync, and Starter pricing at $19/month."
+  >
+  <meta property="og:image" content="https://versalo.pages.dev/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta
+    property="og:image:alt"
+    content="Versalo: Sell in 30 languages by Friday. A Shopify product preview translated into French, with the Starter plan at $19/month."
+  >
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter / X Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Versalo | Sell in 30 languages by Friday">
+  <meta
+    name="twitter:description"
+    content="Translate your Shopify store into 30 languages in one click. Starter plan at $19/month."
+  >
+  <meta name="twitter:image" content="https://versalo.pages.dev/assets/og-image.png">
+  <meta
+    name="twitter:image:alt"
+    content="Versalo: Sell in 30 languages by Friday. A Shopify product preview translated into French, with the Starter plan at $19/month."
+  >
+
+  <meta name="theme-color" content="#0E4D37">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+
+  <!-- Preload the two fonts used in the first screen so text shows in its final font sooner -->
+  <link
+    rel="preload"
+    href="./assets/fonts/bricolage-grotesque-700.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  >
+  <link
+    rel="preload"
+    href="./assets/fonts/figtree-400.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  >
+
+  <!-- Local stylesheet (zero external CDN requests) -->
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Initialize analytics dataLayer locally so lead events always push cleanly -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Versalo home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0E4D37"/>
+          <path d="M8.5 10L16 23L23.5 10" stroke="#F8FAF8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="9.5" r="2.2" fill="#F59E0B"/>
+        </svg>
+        <span class="brand-name">Versalo</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link nav-link-desktop" href="#benefits">Benefits</a>
+        <a class="nav-link" href="#pricing">Pricing</a>
+        <a class="button button-primary button-sm" href="#signup">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section: Offer + Interactive One-Click Storefront Proof -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Sell in 30 languages by Friday</h1>
+          <p class="hero-subtitle">
+            Connect your Shopify store once. Versalo translates your products, menus, and checkout into 30 languages in one click.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#signup">Get started</a>
+            <a class="button button-secondary" href="#pricing">See Starter pricing</a>
+          </div>
+        </div>
+
+        <!-- Interactive Demo: pick one of 5 languages to preview the same Shopify product page translated -->
+        <section class="demo-shell" aria-label="Interactive Shopify translation preview">
+          <div class="demo-topbar">
+            <div class="demo-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <p class="demo-url" id="demo-url">nordicbrew.shop/products/ceramic-pour-over</p>
+          </div>
+
+          <div class="demo-controls">
+            <span class="demo-controls-label" id="lang-picker-label">Preview store in:</span>
+            <div class="lang-tabs" role="group" aria-labelledby="lang-picker-label">
+              <button type="button" class="lang-tab is-active" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="lang-tab" data-lang="fr" aria-pressed="false">FR</button>
+              <button type="button" class="lang-tab" data-lang="de" aria-pressed="false">DE</button>
+              <button type="button" class="lang-tab" data-lang="es" aria-pressed="false">ES</button>
+              <button type="button" class="lang-tab" data-lang="ja" aria-pressed="false">JA</button>
+            </div>
+          </div>
+
+          <div class="demo-storefront" id="demo-storefront">
+            <div class="demo-media">
+              <img
+                src="./assets/carafe-product.webp"
+                srcset="./assets/carafe-product.webp 640w, ./assets/carafe-product-2x.webp 960w"
+                sizes="(max-width: 959px) calc(100vw - 2.5rem), 480px"
+                alt="Minimalist matte-white and forest-green ceramic pour-over coffee carafe on a stone stand"
+                width="640"
+                height="480"
+                fetchpriority="high"
+                decoding="async"
+              >
+              <!-- Only the badge is a live region, so a language switch is announced
+                   as one short sentence instead of re-reading the whole product card -->
+              <span class="demo-badge" id="demo-badge" aria-live="polite">Original store &middot; English</span>
+            </div>
+
+            <!-- lang changes with the selected language (set in script.js) -->
+            <div class="demo-details" id="demo-details" lang="en">
+              <p class="demo-collection" id="demo-collection">Coffee Gear</p>
+              <p class="demo-product-title" id="demo-product-title">Stoneware Pour-Over Carafe</p>
+              <p class="demo-product-copy" id="demo-product-copy">
+                Hand-glazed ceramic brewer with birch collar. Keeps filter coffee hot for morning service.
+              </p>
+
+              <div class="demo-purchase-row">
+                <span class="demo-price" id="demo-price">$68</span>
+                <span class="demo-cart-pill" id="demo-cart-label">Add to cart</span>
+              </div>
+
+              <p class="demo-shipping" id="demo-shipping">Ships worldwide with tracked delivery.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Supported Languages Band -->
+    <section class="languages-band" aria-labelledby="languages-heading">
+      <div class="container">
+        <div class="languages-header">
+          <h2 id="languages-heading" class="section-heading-sm">30 storefront languages ready on day one</h2>
+          <button
+            type="button"
+            class="text-toggle"
+            id="languages-toggle"
+            aria-expanded="false"
+            aria-controls="extra-languages"
+          >
+            View all 30 languages
+          </button>
+        </div>
+
+        <!-- Each name is written in its own language, so each item carries its own lang
+             (and dir="rtl" for Arabic and Hebrew) for correct screen reader voices and glyphs -->
+        <ul class="language-list" aria-label="Featured supported languages">
+          <li lang="en">English</li>
+          <li lang="fr">Fran&ccedil;ais</li>
+          <li lang="de">Deutsch</li>
+          <li lang="es">Espa&ntilde;ol</li>
+          <li lang="it">Italiano</li>
+          <li lang="pt">Portugu&ecirc;s</li>
+          <li lang="nl">Nederlands</li>
+          <li lang="sv">Svenska</li>
+          <li lang="ja">&#26085;&#26412;&#35486;</li>
+          <li lang="ko">&#54620;&#44397;&#50612;</li>
+        </ul>
+
+        <ul class="language-list language-list-extra" id="extra-languages" aria-label="Additional supported languages" hidden>
+          <li lang="da">Dansk</li>
+          <li lang="no">Norsk</li>
+          <li lang="fi">Suomi</li>
+          <li lang="pl">Polski</li>
+          <li lang="cs">&#268;e&#353;tina</li>
+          <li lang="hu">Magyar</li>
+          <li lang="ro">Rom&acirc;n&#259;</li>
+          <li lang="el">&#917;&#955;&#955;&#951;&#957;&#953;&#954;&#940;</li>
+          <li lang="tr">T&uuml;rk&ccedil;e</li>
+          <li lang="ar" dir="rtl">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</li>
+          <li lang="he" dir="rtl">&#1506;&#1489;&#1512;&#1497;&#1514;</li>
+          <li lang="zh-Hans">&#20013;&#25991; (&#31616;&#20307;)</li>
+          <li lang="zh-Hant">&#20013;&#25991; (&#32321;&#39636;)</li>
+          <li lang="vi">Ti&#7871;ng Vi&#7879;t</li>
+          <li lang="th">&#3616;&#3634;&#3625;&#3634;&#3652;&#3607;&#3618;</li>
+          <li lang="id">Bahasa Indonesia</li>
+          <li lang="ms">Bahasa Melayu</li>
+          <li lang="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</li>
+          <li lang="uk">&#1059;&#1082;&#1088;&#1072;&#1111;&#1085;&#1089;&#1100;&#1082;&#1072;</li>
+          <li lang="hr">Hrvatski</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Benefits Section: Three Benefit Blocks -->
+    <section id="benefits" class="section benefits-section" aria-labelledby="benefits-heading">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="benefits-heading" class="section-heading">Built for busy Shopify store owners</h2>
+          <p class="section-lead">
+            Skip spreadsheets, manual copy-pasting, and theme edits. Keep one Shopify admin while shoppers browse in their native language.
+          </p>
+        </div>
+
+        <div class="benefits-ledger">
+          <article class="benefit-block">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 8l6 6"/>
+                <path d="M4 14l6-6 2-3"/>
+                <path d="M2 5h12"/>
+                <path d="M7 2h1"/>
+                <path d="M22 22l-5-10-5 10"/>
+                <path d="M14 18h6"/>
+              </svg>
+            </div>
+            <h3 class="benefit-title">One-click storefront translation</h3>
+            <p class="benefit-copy">
+              Connect your Shopify admin to translate products, collections, navigation menus, and checkout prompts into 30 languages without touching theme code.
+            </p>
+          </article>
+
+          <article class="benefit-block">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M3.6 9h16.8"/>
+                <path d="M3.6 15h16.8"/>
+                <path d="M12 3a14 14 0 0 1 0 18"/>
+                <path d="M12 3a14 14 0 0 0 0 18"/>
+              </svg>
+            </div>
+            <h3 class="benefit-title">Localized URLs and search metadata</h3>
+            <p class="benefit-copy">
+              Publish clean language subdirectories, translated page titles, and localized meta descriptions so international shoppers find your store in local search.
+            </p>
+          </article>
+
+          <article class="benefit-block">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-15.5-6.3L3 8"/>
+                <path d="M3 3v5h5"/>
+                <path d="M3 12a9 9 0 0 0 15.5 6.3L21 16"/>
+                <path d="M16 16h5v5"/>
+              </svg>
+            </div>
+            <h3 class="benefit-title">Automatic catalog sync</h3>
+            <p class="benefit-copy">
+              Launch new products or edit seasonal descriptions in your main language. Versalo detects every change and keeps all 30 storefronts up to date.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section: Starter, $19/month -->
+    <section id="pricing" class="section pricing-section" aria-labelledby="pricing-heading">
+      <div class="container pricing-layout">
+        <div class="pricing-narrative">
+          <h2 id="pricing-heading" class="section-heading">One simple plan for your whole catalog</h2>
+          <p class="section-lead">
+            No per-word surprises or extra fees per language. Start translating your Shopify store under one predictable monthly rate.
+          </p>
+          <dl class="merchant-facts">
+            <div class="merchant-fact">
+              <dt>Setup time</dt>
+              <dd>Connect via Shopify in one click, with zero Liquid edits required.</dd>
+            </div>
+            <div class="merchant-fact">
+              <dt>Theme safety</dt>
+              <dd>Works alongside Online Store 2.0 themes without duplicating your store.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <article class="pricing-card" aria-label="Starter pricing plan">
+          <div class="pricing-card-header">
+            <h3 class="plan-name">Starter</h3>
+            <p class="plan-price">
+              <span class="price-amount">$19</span><span class="price-period">/month</span>
+            </p>
+            <p class="plan-summary">Everything a Shopify merchant needs to launch in 30 languages.</p>
+          </div>
+
+          <ul class="plan-features">
+            <li>All 30 storefront languages included</li>
+            <li>One-click product, menu, and checkout translation</li>
+            <li>Localized URLs, titles, and meta descriptions</li>
+            <li>Automatic sync when your catalog changes</li>
+            <li>No theme code edits required</li>
+          </ul>
+
+          <a class="button button-primary button-full" href="#signup">Get started</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Signup Section -->
+    <section id="signup" class="section signup-section" aria-labelledby="signup-heading">
+      <div class="container signup-wrapper">
+        <div class="signup-intro">
+          <h2 id="signup-heading" class="section-heading">Ready to launch your translated store?</h2>
+          <p class="section-lead">
+            Enter your name and email to reserve your Starter plan at $19/month and get your Shopify install link right away.
+          </p>
+        </div>
+
+        <div class="signup-card">
+          <form id="signup-form" class="signup-form" novalidate>
+            <div class="form-field">
+              <label class="field-label" for="signup-name">Name</label>
+              <input
+                class="field-input"
+                id="signup-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                maxlength="100"
+                placeholder="Maya Lin"
+                aria-required="true"
+                aria-describedby="signup-name-error"
+              >
+              <p class="field-error" id="signup-name-error" role="alert" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label class="field-label" for="signup-email">Email</label>
+              <input
+                class="field-input"
+                id="signup-email"
+                name="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                maxlength="254"
+                spellcheck="false"
+                placeholder="maya@yourstore.com"
+                aria-required="true"
+                aria-describedby="signup-email-error"
+              >
+              <p class="field-error" id="signup-email-error" role="alert" hidden></p>
+            </div>
+
+            <!--
+              The button starts disabled and script.js enables it once validation is ready.
+              Without JavaScript the form can't be sent, so a name and email never end up
+              in the page URL (a plain GET submit would put them there).
+            -->
+            <button class="button button-primary button-full" type="submit" id="signup-submit" disabled>
+              Start Starter plan
+            </button>
+
+            <noscript>
+              <p class="form-noscript">Signup needs JavaScript. Please turn it on and reload this page.</p>
+            </noscript>
+
+            <p class="form-note">
+              Starter plan &middot; $19/month. Cancel anytime inside Shopify.<br>
+              We only use your email for your Versalo signup. No spam.
+            </p>
+          </form>
+
+          <!--
+            Live region: this wrapper is always in the page, so screen readers reliably
+            announce the success message when it appears inside it.
+          -->
+          <div id="signup-status" role="status">
+            <div class="form-success" id="signup-success" hidden>
+              <div class="success-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 10.5l3.5 3.5L15.5 6.5"/>
+                </svg>
+              </div>
+              <div class="success-body">
+                <p class="success-title" id="signup-success-title">You are on the list for Starter.</p>
+                <p class="success-detail" id="signup-success-detail"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Versalo</span>
+        <p class="footer-copy">One-click 30-language translation built for Shopify store owners.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#benefits">Benefits</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#signup">Sign up</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Local JavaScript (deferred so rendering is never blocked) -->
+  <script src="./script.js" defer></script>
+</body>
+</html>
