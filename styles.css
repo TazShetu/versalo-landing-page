@@ -241,8 +241,8 @@ input {
   font-weight: 600;
   font-size: 0.975rem;
   line-height: 1.2;
+  text-align: center; /* the label may wrap onto two lines at very large text sizes */
   text-decoration: none;
-  white-space: nowrap;
   cursor: pointer;
   transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
 }
@@ -273,7 +273,7 @@ input {
 }
 
 .button-sm {
-  min-height: 40px;
+  min-height: 44px; /* 44px is the recommended minimum tap target */
   padding: 0.52rem 0.95rem;
   font-size: 0.9rem;
 }
@@ -282,7 +282,7 @@ input {
   width: 100%;
 }
 
-/* Only visible without JavaScript: the signup button ships disabled until script.js enables it */
+/* The signup button ships disabled and stays that way until script.js enables it */
 .button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -295,6 +295,8 @@ input {
 
 /* --------------------------------------------------------------------------
    5. Site Header (Single-line on both 390px mobile and desktop)
+   At very large text sizes the navigation wraps onto a second line
+   instead of being pushed off the screen.
    -------------------------------------------------------------------------- */
 .site-header {
   position: sticky;
@@ -307,16 +309,19 @@ input {
 
 .header-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.25rem 0.75rem;
   min-height: 68px;
+  padding-block: 0.5rem;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  min-height: 44px;
   text-decoration: none;
   flex-shrink: 0;
 }
@@ -335,17 +340,20 @@ input {
 
 .site-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.9rem;
-  flex-shrink: 0;
+  gap: 0.25rem 0.9rem;
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.2rem;
   font-size: 0.94rem;
   font-weight: 600;
   color: var(--color-ink-muted);
   text-decoration: none;
-  padding: 0.4rem 0.2rem;
 }
 
 .nav-link:hover {
@@ -469,8 +477,8 @@ input {
 }
 
 .lang-tab {
-  min-width: 40px;
-  min-height: 36px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0.25rem 0.6rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border-strong);
@@ -595,19 +603,18 @@ input {
   border-block: 1px solid var(--color-border);
 }
 
-.languages-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
+.languages-heading {
   margin-bottom: 1.15rem;
 }
 
+/* The "View all 30 languages" control is a <details> element, so it works without JavaScript */
+.languages-more {
+  margin-top: 0.5rem;
+}
+
 .text-toggle {
-  padding: 0.35rem 0;
-  border: 0;
-  background: transparent;
+  width: fit-content; /* only the label is clickable, not the whole row */
+  padding-block: 0.65rem; /* makes the tap target 44px tall */
   color: var(--color-brand);
   font-size: 0.92rem;
   font-weight: 600;
@@ -618,6 +625,12 @@ input {
 
 .text-toggle:hover {
   color: var(--color-brand-hover);
+}
+
+/* Show the label that matches the current state: closed or open */
+.languages-more[open] .languages-more-closed-label,
+.languages-more:not([open]) .languages-more-open-label {
+  display: none;
 }
 
 .language-list {
@@ -637,7 +650,7 @@ input {
 }
 
 .language-list-extra {
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -755,10 +768,13 @@ input {
   color: var(--color-brand);
 }
 
+/*
+  No flexbox here on purpose: "$19" and "/month" are two inline spans on one line.
+  As flex items they would each become a block, and the visible text of the card
+  would read "$19" and "/month" on two separate lines.
+*/
 .plan-price {
   margin-top: 0.55rem;
-  display: flex;
-  align-items: baseline;
   color: var(--color-ink);
   font-variant-numeric: tabular-nums;
 }
@@ -833,6 +849,7 @@ input {
 
 .signup-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* the column can never grow wider than the card */
   gap: 1.15rem;
 }
 
@@ -908,11 +925,13 @@ input {
   text-wrap: balance;
 }
 
-.form-noscript {
+/* Explains the disabled button until script.js is ready (script.js then hides it) */
+.form-script-note {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--color-error);
+  color: var(--color-ink-muted);
   text-align: center;
+  text-wrap: balance;
 }
 
 .form-success {
@@ -985,7 +1004,9 @@ input {
 }
 
 .footer-nav a {
-  padding-block: 0.25rem; /* keeps each tap target taller than the 24px minimum */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* 44px is the recommended minimum tap target */
   font-size: 0.92rem;
   font-weight: 600;
   color: var(--color-ink-muted);
@@ -1005,7 +1026,7 @@ input {
   }
 
   .nav-link-desktop {
-    display: inline-block;
+    display: inline-flex;
   }
 
   .signup-card,

@@ -5,28 +5,58 @@
  * 1. Validate the Starter signup form inline without reloading the page.
  * 2. Push the exact analytics event to window.dataLayer on valid signup.
  * 3. Power the interactive one-click Shopify translation preview in the hero.
- * 4. Toggle the full list of 30 supported storefront languages.
+ *
+ * The "View all 30 languages" list needs no script: it is a <details> element.
  */
 (function () {
   "use strict";
+
+  // Make sure the analytics list exists before anything pushes to it
+  window.dataLayer = window.dataLayer || [];
 
   /* ------------------------------------------------------------------------
      1. Form Validation Helpers
      ------------------------------------------------------------------------ */
 
+  var NAME_MAX_LENGTH = 100;
+
+  // Characters that take up no room on screen: zero-width spaces and joiners.
+  // A name made only of these looks empty, so it is treated as empty.
+  var ZERO_WIDTH_CHARACTERS = /[​-‍⁠﻿]/g;
+
+  // Characters that change the direction of the text after them. Inside a name
+  // they could flip the rest of the success message, so they are removed.
+  var TEXT_DIRECTION_CHARACTERS = /[‎‏‪-‮⁦-⁩]/g;
+
+  /**
+   * Returns the name as it is shown and compared: without text-direction
+   * characters and without spaces at the start or end.
+   *
+   * @param {string} rawName
+   * @returns {string}
+   */
+  function cleanName(rawName) {
+    return rawName.replace(TEXT_DIRECTION_CHARACTERS, "").trim();
+  }
+
   /**
    * Validates the user's name.
-   * Accepts any name that is not empty after trimming spaces, including
+   * Accepts any name that has at least one visible character, including
    * accented and non-Latin names (José, 李小龙, O'Connor).
    *
    * @param {string} rawName
    * @returns {string} Empty string if valid, otherwise the error message.
    */
   function validateName(rawName) {
-    var trimmedName = rawName.trim();
+    var name = cleanName(rawName);
+    var visibleName = name.replace(ZERO_WIDTH_CHARACTERS, "").trim();
 
-    if (trimmedName.length === 0) {
+    if (visibleName.length === 0) {
       return "Please enter your name.";
+    }
+
+    if (name.length > NAME_MAX_LENGTH) {
+      return "Please use " + NAME_MAX_LENGTH + " characters or fewer for your name.";
     }
 
     return "";
@@ -35,24 +65,34 @@
   /*
    * Email pattern, built from small named parts so it stays readable.
    *
-   * The allowed characters match what browsers accept for <input type="email">
-   * (WHATWG HTML spec). On top of that, the address must end in a real
-   * top-level domain of 2+ letters, so "maya@shop" and "maya@1.2.3.4" fail.
+   * "\p{L}" is a letter in any alphabet, "\p{M}" is an accent or vowel mark
+   * attached to a letter, and "\p{N}" is a digit in any script. Using them
+   * accepts addresses such as 用户@例子.广告 and user@пример.рф, not only
+   * Latin ones. Versalo sells translation, so its signup form should not
+   * turn away store owners who write in another alphabet.
+   *
+   * The address must end in a real top-level domain: 2+ letters ("com", "рф")
+   * or the encoded form "xn--..." (.xn--p1ai). So "maya@shop" and
+   * "maya@1.2.3.4" fail.
    *
    * This rejects common copy-paste mistakes such as "maya@shop.com,",
    * "mailto:maya@shop.com", "<maya@shop.com>" and invisible characters.
    *
-   * Known trade-off: addresses written with non-Latin characters
-   * (e.g. 用户@例子.广告) or punycode top-level domains (.xn--p1ai) are
-   * rejected. They are rare for store owners signing up in English.
+   * Known trade-off: quoted names ("john doe"@shop.com) are rejected.
+   * They are valid but almost never used.
    */
-  var EMAIL_LOCAL_PART = "[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+"; // before the @
-  var EMAIL_DOMAIN_LABEL = "[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"; // "shop", "my-store"
-  var EMAIL_TOP_LEVEL_DOMAIN = "[A-Za-z]{2,63}"; // "com", "co", "store"
+  var EMAIL_LETTERS_AND_DIGITS = "\\p{L}\\p{M}\\p{N}";
+  var EMAIL_LOCAL_PART = "[" + EMAIL_LETTERS_AND_DIGITS + ".!#$%&'*+/=?^_`{|}~-]+"; // before the @
+  var EMAIL_DOMAIN_LABEL =
+    "[" + EMAIL_LETTERS_AND_DIGITS + "]" +
+    "(?:[" + EMAIL_LETTERS_AND_DIGITS + "-]{0,61}[" + EMAIL_LETTERS_AND_DIGITS + "])?"; // "shop", "my-store"
+  var EMAIL_TOP_LEVEL_DOMAIN = "(?:[\\p{L}\\p{M}]{2,63}|xn--[A-Za-z0-9-]{2,59})"; // "com", "store", "xn--p1ai"
   var EMAIL_PATTERN = new RegExp(
-    "^" + EMAIL_LOCAL_PART + "@(?:" + EMAIL_DOMAIN_LABEL + "\\.)+" + EMAIL_TOP_LEVEL_DOMAIN + "$"
+    "^" + EMAIL_LOCAL_PART + "@(?:" + EMAIL_DOMAIN_LABEL + "\\.)+" + EMAIL_TOP_LEVEL_DOMAIN + "$",
+    "u" // "u" turns on the \p{...} letter classes
   );
   var EMAIL_MAX_LENGTH = 254; // longest address email servers accept
+  var EMAIL_LOCAL_PART_MAX_LENGTH = 64; // longest part before the @ they accept
 
   /**
    * Validates an email address.
@@ -72,9 +112,13 @@
       return invalidEmailMessage;
     }
 
+    var localPart = email.split("@")[0];
+    if (localPart.length > EMAIL_LOCAL_PART_MAX_LENGTH) {
+      return invalidEmailMessage;
+    }
+
     // The pattern allows dots before the "@", but not at the start, at the end,
     // or two in a row: ".maya@", "maya.@" and "ma..ya@" are all invalid.
-    var localPart = email.split("@")[0];
     if (localPart.startsWith(".") || localPart.endsWith(".") || localPart.includes("..")) {
       return invalidEmailMessage;
     }
@@ -104,8 +148,13 @@
    * Pushes the required lead conversion event to window.dataLayer.
    */
   function trackStarterLead() {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({event: "generate_lead", plan: "starter"});
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({event: "generate_lead", plan: "starter"});
+    } catch (error) {
+      // Analytics is broken or blocked (for example by a privacy extension).
+      // The signup itself worked, so the visitor must not see a failure.
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -118,13 +167,14 @@
     var nameError = document.getElementById("signup-name-error");
     var emailError = document.getElementById("signup-email-error");
     var submitButton = document.getElementById("signup-submit");
+    var scriptNote = document.getElementById("signup-script-note");
     var successBox = document.getElementById("signup-success");
     var successTitle = document.getElementById("signup-success-title");
     var successDetail = document.getElementById("signup-success-detail");
 
     if (
       !form || !nameInput || !emailInput || !nameError || !emailError ||
-      !submitButton || !successBox || !successTitle || !successDetail
+      !submitButton || !scriptNote || !successBox || !successTitle || !successDetail
     ) {
       return;
     }
@@ -134,9 +184,11 @@
     // not push a duplicate generate_lead event.
     var signedUpEmails = {};
 
-    // The "name|email" that the visible success message is about. Lets a
+    // The name and email that the visible success message is about. They let a
     // double-click (or pressing Enter twice) leave that message untouched.
-    var shownSubmission = "";
+    // Kept as two separate values, so two different signups can never look alike.
+    var shownName = "";
+    var shownEmailKey = "";
 
     /**
      * Shows the success box. A repeat signup gets its own honest message,
@@ -146,7 +198,7 @@
       if (isNewSignup) {
         successTitle.textContent = "You are on the list for Starter.";
         successDetail.textContent =
-          "Thanks, " + name + ". We sent your Shopify install link for Starter ($19/month) to " + email + ".";
+          "Thanks, " + name + ". We will email your Shopify install link for Starter ($19/month) to " + email + ".";
       } else {
         successTitle.textContent = "You are already on the list for Starter.";
         successDetail.textContent =
@@ -170,11 +222,15 @@
       }
     }
 
+    // As soon as a field changes, the success message no longer matches what
+    // is in the form, so it is hidden until the next valid submit.
     nameInput.addEventListener("input", function () {
+      successBox.hidden = true;
       revalidateFieldIfInvalid(nameInput, nameError, validateName);
     });
 
     emailInput.addEventListener("input", function () {
+      successBox.hidden = true;
       revalidateFieldIfInvalid(emailInput, emailError, validateEmail);
     });
 
@@ -208,29 +264,35 @@
       }
 
       // Valid submission: show the confirmation without reloading the page
-      var cleanName = nameInput.value.trim();
-      var cleanEmail = emailInput.value.trim();
-      var emailKey = cleanEmail.toLowerCase();
-      var submission = cleanName + "|" + emailKey;
+      var name = cleanName(nameInput.value);
+      var email = emailInput.value.trim();
+      var emailKey = email.toLowerCase();
 
       // Same values as the message already on screen (double-click or a second
       // Enter): nothing new happened, so leave that message exactly as it is.
-      if (!successBox.hidden && submission === shownSubmission) {
+      var isSameAsShownMessage = !successBox.hidden && name === shownName && emailKey === shownEmailKey;
+      if (isSameAsShownMessage) {
         return;
       }
 
       var isNewSignup = !signedUpEmails[emailKey];
+      signedUpEmails[emailKey] = true;
+      shownName = name;
+      shownEmailKey = emailKey;
+
+      // The message comes first, so the visitor always gets an answer.
+      // Analytics comes second and can never block it.
+      showSuccessMessage(name, email, isNewSignup);
+
       if (isNewSignup) {
-        signedUpEmails[emailKey] = true;
         trackStarterLead();
       }
-
-      shownSubmission = submission;
-      showSuccessMessage(cleanName, cleanEmail, isNewSignup);
     });
 
-    // Everything is wired up, so the form can now be used (it ships disabled in the HTML)
+    // Everything is wired up, so the form can now be used.
+    // (It ships disabled in the HTML, with a note that explains why.)
     submitButton.disabled = false;
+    scriptNote.hidden = true;
   }
 
   /* ------------------------------------------------------------------------
@@ -348,30 +410,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Expandable 30-Language List Toggle
-     ------------------------------------------------------------------------ */
-  function setupLanguageListToggle() {
-    var toggleButton = document.getElementById("languages-toggle");
-    var extraList = document.getElementById("extra-languages");
-
-    if (!toggleButton || !extraList) {
-      return;
-    }
-
-    toggleButton.addEventListener("click", function () {
-      var isCurrentlyExpanded = toggleButton.getAttribute("aria-expanded") === "true";
-      var nextExpanded = !isCurrentlyExpanded;
-
-      extraList.hidden = !nextExpanded;
-      toggleButton.setAttribute("aria-expanded", nextExpanded ? "true" : "false");
-      toggleButton.textContent = nextExpanded ? "Show fewer languages" : "View all 30 languages";
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     5. Initialize Page Modules
+     4. Initialize Page Modules
      ------------------------------------------------------------------------ */
   setupSignupForm();
   setupStorefrontPreview();
-  setupLanguageListToggle();
 })();

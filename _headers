@@ -1,0 +1,20 @@
+# Response headers for hosts that read this file: Cloudflare Pages and Netlify.
+# GitHub Pages ignores it. There, the Content-Security-Policy <meta> tag
+# in index.html still applies.
+#
+# What each header in the first block does:
+#   X-Frame-Options and frame-ancestors: other sites cannot show this page inside a frame.
+#   X-Content-Type-Options: the browser does not guess a file type the server did not send.
+#   Referrer-Policy: other sites get only the site address, not the full page address.
+#   Permissions-Policy: the page never needs the camera, microphone or location.
+
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# The font files never change, so browsers may keep them for one year.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

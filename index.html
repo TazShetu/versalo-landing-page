@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!--
+    Content Security Policy: the page may only load its own files.
+    If you add a tag manager or any other outside script later, allow its address here.
+  -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+  >
+
   <!-- Primary Page Metadata -->
   <title>Versalo | Sell in 30 languages by Friday</title>
   <meta
@@ -11,11 +20,6 @@
     content="Translate your Shopify store into 30 languages in one click. Localized URLs, automatic catalog sync, and simple Starter pricing at $19/month."
   >
 
-  <!--
-    TODO before publishing live:
-    Replace "https://versalo.pages.dev" below with your final live domain
-    in the canonical link, og:url, og:image, and twitter:image tags.
-  -->
   <link rel="canonical" href="https://versalo.pages.dev/">
 
   <!-- Open Graph Metadata -->
@@ -51,6 +55,8 @@
   >
 
   <meta name="theme-color" content="#0E4D37">
+  <!-- favicon.ico is the fallback for browsers that ignore SVG icons -->
+  <link rel="icon" href="./assets/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
 
@@ -72,11 +78,6 @@
 
   <!-- Local stylesheet (zero external CDN requests) -->
   <link rel="stylesheet" href="./styles.css">
-
-  <!-- Initialize analytics dataLayer locally so lead events always push cleanly -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -130,11 +131,12 @@
           <div class="demo-controls">
             <span class="demo-controls-label" id="lang-picker-label">Preview store in:</span>
             <div class="lang-tabs" role="group" aria-labelledby="lang-picker-label">
-              <button type="button" class="lang-tab is-active" data-lang="en" aria-pressed="true">EN</button>
-              <button type="button" class="lang-tab" data-lang="fr" aria-pressed="false">FR</button>
-              <button type="button" class="lang-tab" data-lang="de" aria-pressed="false">DE</button>
-              <button type="button" class="lang-tab" data-lang="es" aria-pressed="false">ES</button>
-              <button type="button" class="lang-tab" data-lang="ja" aria-pressed="false">JA</button>
+              <!-- aria-label adds the full language name for screen readers. The visible code comes first, so voice control still matches it -->
+              <button type="button" class="lang-tab is-active" data-lang="en" aria-pressed="true" aria-label="EN (English)">EN</button>
+              <button type="button" class="lang-tab" data-lang="fr" aria-pressed="false" aria-label="FR (French)">FR</button>
+              <button type="button" class="lang-tab" data-lang="de" aria-pressed="false" aria-label="DE (German)">DE</button>
+              <button type="button" class="lang-tab" data-lang="es" aria-pressed="false" aria-label="ES (Spanish)">ES</button>
+              <button type="button" class="lang-tab" data-lang="ja" aria-pressed="false" aria-label="JA (Japanese)">JA</button>
             </div>
           </div>
 
@@ -178,18 +180,7 @@
     <!-- Supported Languages Band -->
     <section class="languages-band" aria-labelledby="languages-heading">
       <div class="container">
-        <div class="languages-header">
-          <h2 id="languages-heading" class="section-heading-sm">30 storefront languages ready on day one</h2>
-          <button
-            type="button"
-            class="text-toggle"
-            id="languages-toggle"
-            aria-expanded="false"
-            aria-controls="extra-languages"
-          >
-            View all 30 languages
-          </button>
-        </div>
+        <h2 id="languages-heading" class="section-heading-sm languages-heading">30 storefront languages ready on day one</h2>
 
         <!-- Each name is written in its own language, so each item carries its own lang
              (and dir="rtl" for Arabic and Hebrew) for correct screen reader voices and glyphs -->
@@ -206,28 +197,36 @@
           <li lang="ko">&#54620;&#44397;&#50612;</li>
         </ul>
 
-        <ul class="language-list language-list-extra" id="extra-languages" aria-label="Additional supported languages" hidden>
-          <li lang="da">Dansk</li>
-          <li lang="no">Norsk</li>
-          <li lang="fi">Suomi</li>
-          <li lang="pl">Polski</li>
-          <li lang="cs">&#268;e&#353;tina</li>
-          <li lang="hu">Magyar</li>
-          <li lang="ro">Rom&acirc;n&#259;</li>
-          <li lang="el">&#917;&#955;&#955;&#951;&#957;&#953;&#954;&#940;</li>
-          <li lang="tr">T&uuml;rk&ccedil;e</li>
-          <li lang="ar" dir="rtl">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</li>
-          <li lang="he" dir="rtl">&#1506;&#1489;&#1512;&#1497;&#1514;</li>
-          <li lang="zh-Hans">&#20013;&#25991; (&#31616;&#20307;)</li>
-          <li lang="zh-Hant">&#20013;&#25991; (&#32321;&#39636;)</li>
-          <li lang="vi">Ti&#7871;ng Vi&#7879;t</li>
-          <li lang="th">&#3616;&#3634;&#3625;&#3634;&#3652;&#3607;&#3618;</li>
-          <li lang="id">Bahasa Indonesia</li>
-          <li lang="ms">Bahasa Melayu</li>
-          <li lang="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</li>
-          <li lang="uk">&#1059;&#1082;&#1088;&#1072;&#1111;&#1085;&#1089;&#1100;&#1082;&#1072;</li>
-          <li lang="hr">Hrvatski</li>
-        </ul>
+        <!-- <details> opens and closes without JavaScript, so all 30 languages are always reachable -->
+        <details class="languages-more">
+          <summary class="text-toggle">
+            <span class="languages-more-closed-label">View all 30 languages</span>
+            <span class="languages-more-open-label">Show fewer languages</span>
+          </summary>
+
+          <ul class="language-list language-list-extra" aria-label="Additional supported languages">
+            <li lang="da">Dansk</li>
+            <li lang="no">Norsk</li>
+            <li lang="fi">Suomi</li>
+            <li lang="pl">Polski</li>
+            <li lang="cs">&#268;e&#353;tina</li>
+            <li lang="hu">Magyar</li>
+            <li lang="ro">Rom&acirc;n&#259;</li>
+            <li lang="el">&#917;&#955;&#955;&#951;&#957;&#953;&#954;&#940;</li>
+            <li lang="tr">T&uuml;rk&ccedil;e</li>
+            <li lang="ar" dir="rtl">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</li>
+            <li lang="he" dir="rtl">&#1506;&#1489;&#1512;&#1497;&#1514;</li>
+            <li lang="zh-Hans">&#20013;&#25991; (&#31616;&#20307;)</li>
+            <li lang="zh-Hant">&#20013;&#25991; (&#32321;&#39636;)</li>
+            <li lang="vi">Ti&#7871;ng Vi&#7879;t</li>
+            <li lang="th">&#3616;&#3634;&#3625;&#3634;&#3652;&#3607;&#3618;</li>
+            <li lang="id">Bahasa Indonesia</li>
+            <li lang="ms">Bahasa Melayu</li>
+            <li lang="hi">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</li>
+            <li lang="uk">&#1059;&#1082;&#1088;&#1072;&#1111;&#1085;&#1089;&#1100;&#1082;&#1072;</li>
+            <li lang="hr">Hrvatski</li>
+          </ul>
+        </details>
       </div>
     </section>
 
@@ -341,12 +340,23 @@
         <div class="signup-intro">
           <h2 id="signup-heading" class="section-heading">Ready to launch your translated store?</h2>
           <p class="section-lead">
-            Enter your name and email to reserve your Starter plan at $19/month and get your Shopify install link right away.
+            Enter your name and email to reserve your Starter plan at $19/month. We will email your Shopify install link.
           </p>
         </div>
 
         <div class="signup-card">
-          <form id="signup-form" class="signup-form" novalidate>
+          <!--
+            script.js handles the submit and nothing is sent to a server.
+            method="post" is a safety net: if a script ever submits the form directly,
+            the name and email do not end up in the page address.
+          -->
+          <form id="signup-form" class="signup-form" method="post" novalidate>
+            <!--
+              No maxlength on the inputs: script.js checks the length, so a value that is
+              too long gets a clear message instead of being cut off without a word.
+              No role="alert" on the errors: focus moves to the first invalid field and
+              aria-describedby reads its error once.
+            -->
             <div class="form-field">
               <label class="field-label" for="signup-name">Name</label>
               <input
@@ -355,12 +365,11 @@
                 name="name"
                 type="text"
                 autocomplete="name"
-                maxlength="100"
-                placeholder="Maya Lin"
+                placeholder="e.g. Maya Lin"
                 aria-required="true"
                 aria-describedby="signup-name-error"
               >
-              <p class="field-error" id="signup-name-error" role="alert" hidden></p>
+              <p class="field-error" id="signup-name-error" hidden></p>
             </div>
 
             <div class="form-field">
@@ -372,27 +381,26 @@
                 type="email"
                 inputmode="email"
                 autocomplete="email"
-                maxlength="254"
                 spellcheck="false"
-                placeholder="maya@yourstore.com"
+                placeholder="e.g. maya@yourstore.com"
                 aria-required="true"
                 aria-describedby="signup-email-error"
               >
-              <p class="field-error" id="signup-email-error" role="alert" hidden></p>
+              <p class="field-error" id="signup-email-error" hidden></p>
             </div>
 
-            <!--
-              The button starts disabled and script.js enables it once validation is ready.
-              Without JavaScript the form can't be sent, so a name and email never end up
-              in the page URL (a plain GET submit would put them there).
-            -->
+            <!-- The button starts disabled and script.js enables it once validation is ready -->
             <button class="button button-primary button-full" type="submit" id="signup-submit" disabled>
               Start Starter plan
             </button>
 
-            <noscript>
-              <p class="form-noscript">Signup needs JavaScript. Please turn it on and reload this page.</p>
-            </noscript>
+            <!--
+              Shown until script.js is ready, then hidden by it. It explains the grey button
+              both when JavaScript is switched off and when script.js fails to load.
+            -->
+            <p class="form-script-note" id="signup-script-note">
+              Signup needs JavaScript. If the button stays grey, please reload this page.
+            </p>
 
             <p class="form-note">
               Starter plan &middot; $19/month. Cancel anytime inside Shopify.<br>
